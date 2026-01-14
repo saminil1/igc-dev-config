@@ -1,0 +1,25 @@
+# IGC Cert Dev Config .gitignore
+
+# Sensitive files
+.env
+*.pem
+*.key
+
+# Backup files
+*.sql
+backups/
+
+# Logs
+logs/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
+.idea/
+.vscode/

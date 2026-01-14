@@ -1,0 +1,151 @@
+version: '3.8'
+
+services:
+  # PHP-FPM for IGCert
+  php-igcert:
+    build:
+      context: ./docker
+      dockerfile: Dockerfile.php
+    container_name: igcert-php-igcert
+    ports:
+      - "9001:9000"
+    volumes:
+      - ./www/igcert:/var/www/html:rw
+      - ./docker/php.ini:/usr/local/etc/php/conf.d/custom.ini:ro
+      - ./logs/php/igcert:/var/log/php:rw
+    networks:
+      igcert-network:
+        ipv4_address: 172.20.0.11
+    restart: unless-stopped
+    depends_on:
+      - mysql
+
+  # PHP-FPM for GICert
+  php-gicert:
+    build:
+      context: ./docker
+      dockerfile: Dockerfile.php
+    container_name: igcert-php-gicert
+    ports:
+      - "9002:9000"
+    volumes:
+      - ./www/gicert:/var/www/html:rw
+      - ./docker/php.ini:/usr/local/etc/php/conf.d/custom.ini:ro
+      - ./logs/php/gicert:/var/log/php:rw
+    networks:
+      igcert-network:
+        ipv4_address: 172.20.0.12
+    restart: unless-stopped
+    depends_on:
+      - mysql
+
+  # PHP-FPM for GPCert
+  php-gpcert:
+    build:
+      context: ./docker
+      dockerfile: Dockerfile.php
+    container_name: igcert-php-gpcert
+    ports:
+      - "9003:9000"
+    volumes:
+      - ./www/gpcert:/var/www/html:rw
+      - ./docker/php.ini:/usr/local/etc/php/conf.d/custom.ini:ro
+      - ./logs/php/gpcert:/var/log/php:rw
+    networks:
+      igcert-network:
+        ipv4_address: 172.20.0.13
+    restart: unless-stopped
+    depends_on:
+      - mysql
+
+  # PHP-FPM for DNA-Tec
+  php-dnatec:
+    build:
+      context: ./docker
+      dockerfile: Dockerfile.php
+    container_name: igcert-php-dnatec
+    ports:
+      - "9005:9000"
+    volumes:
+      - ./www/dnatec:/var/www/html:rw
+      - ./docker/php.ini:/usr/local/etc/php/conf.d/custom.ini:ro
+      - ./logs/php/dnatec:/var/log/php:rw
+    networks:
+      igcert-network:
+        ipv4_address: 172.20.0.15
+    restart: unless-stopped
+    depends_on:
+      - mysql
+
+  # PHP-FPM for RUS-Test
+  php-rustest:
+    build:
+      context: ./docker
+      dockerfile: Dockerfile.php
+    container_name: igcert-php-rustest
+    ports:
+      - "9004:9000"
+    volumes:
+      - ./www/rustest:/var/www/html:rw
+      - ./docker/php.ini:/usr/local/etc/php/conf.d/custom.ini:ro
+      - ./logs/php/rustest:/var/log/php:rw
+    networks:
+      igcert-network:
+        ipv4_address: 172.20.0.14
+    restart: unless-stopped
+    depends_on:
+      - mysql
+
+  # MariaDB 10.6 Database
+  mysql:
+    image: mariadb:10.6
+    container_name: igcert-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: igcert2026
+      MYSQL_DATABASE: igcert
+      MYSQL_USER: igcert_user
+      MYSQL_PASSWORD: igcert2026
+      TZ: Asia/Seoul
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./backups:/backups:ro
+      - ./mysql/conf.d:/etc/mysql/conf.d:ro
+    ports:
+      - "3306:3306"
+    networks:
+      - igcert-network
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --max_allowed_packet=256M
+      - --innodb_buffer_pool_size=512M
+
+  # phpMyAdmin (Optional - Database Management)
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: igcert-phpmyadmin
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      PMA_USER: root
+      PMA_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpassword}
+      UPLOAD_LIMIT: 256M
+    ports:
+      - "8080:80"
+    depends_on:
+      - mysql
+    networks:
+      - igcert-network
+    restart: unless-stopped
+
+networks:
+  igcert-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/24
+
+volumes:
+  mysql-data:
+    driver: local

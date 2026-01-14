@@ -1,0 +1,47 @@
+<?php
+if (!defined('_GNUBOARD_')) exit;
+
+// MySQL 데이터베이스 설정
+// {SITE_NAME}을 실제 사이트명으로 변경: igcert, gicert, gpcert, dnatec, rustest
+define('G5_MYSQL_HOST', '172.20.0.2');
+define('G5_MYSQL_USER', 'igcert_user');
+define('G5_MYSQL_PASSWORD', 'igcert2026');
+define('G5_MYSQL_DB', '{SITE_DB}');
+define('G5_MYSQL_SET_MODE', false);
+
+$g5['connect_db'] = mysqli_connect(G5_MYSQL_HOST, G5_MYSQL_USER, G5_MYSQL_PASSWORD, G5_MYSQL_DB, 3306) or die('MySQL Connect Error!!!'.mysqli_connect_error());
+mysqli_set_charset($g5['connect_db'], 'utf8');
+
+define('G5_TABLE_PREFIX', 'g5_');
+
+// 테이블 설정 - 필수! 누락 시 테마가 적용되지 않음
+$g5['write_prefix'] = G5_TABLE_PREFIX.'write_';
+$g5['config_table'] = G5_TABLE_PREFIX.'config';
+$g5['member_table'] = G5_TABLE_PREFIX.'member';
+$g5['board_table'] = G5_TABLE_PREFIX.'board';
+$g5['group_table'] = G5_TABLE_PREFIX.'group';
+$g5['group_member_table'] = G5_TABLE_PREFIX.'group_member';
+$g5['board_file_table'] = G5_TABLE_PREFIX.'board_file';
+$g5['board_good_table'] = G5_TABLE_PREFIX.'board_good';
+$g5['board_new_table'] = G5_TABLE_PREFIX.'board_new';
+$g5['login_table'] = G5_TABLE_PREFIX.'login';
+$g5['mail_table'] = G5_TABLE_PREFIX.'mail';
+$g5['memo_table'] = G5_TABLE_PREFIX.'memo';
+$g5['popular_table'] = G5_TABLE_PREFIX.'popular';
+$g5['poll_table'] = G5_TABLE_PREFIX.'poll';
+$g5['poll_etc_table'] = G5_TABLE_PREFIX.'poll_etc';
+$g5['point_table'] = G5_TABLE_PREFIX.'point';
+$g5['scrap_table'] = G5_TABLE_PREFIX.'scrap';
+$g5['autosave_table'] = G5_TABLE_PREFIX.'autosave';
+$g5['visit_table'] = G5_TABLE_PREFIX.'visit';
+$g5['visit_sum_table'] = G5_TABLE_PREFIX.'visit_sum';
+$g5['uniqid_table'] = G5_TABLE_PREFIX.'uniqid';
+$g5['auth_table'] = G5_TABLE_PREFIX.'auth';
+$g5['content_table'] = G5_TABLE_PREFIX.'content';
+$g5['faq_table'] = G5_TABLE_PREFIX.'faq';
+$g5['faq_master_table'] = G5_TABLE_PREFIX.'faq_master';
+$g5['new_win_table'] = G5_TABLE_PREFIX.'new_win';
+$g5['menu_table'] = G5_TABLE_PREFIX.'menu';
+$g5['qa_config_table'] = G5_TABLE_PREFIX.'qa_config';
+$g5['qa_content_table'] = G5_TABLE_PREFIX.'qa_content';
+?>

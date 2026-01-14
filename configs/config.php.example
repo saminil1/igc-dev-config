@@ -1,0 +1,17 @@
+<?php
+// IGC Cert 개발서버 config.php 설정 예제
+// 프로토콜 자동 감지 - HTTP/HTTPS 모두 지원
+$_g5_scheme = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] == 'on') ? 'https' : 'http';
+
+// G5_DOMAIN 설정 - {SITE_NAME}을 실제 사이트명으로 변경
+// igcert, gicert, gpcert, dnatec, rustest
+define('G5_DOMAIN', $_g5_scheme . '://43.201.33.141/{SITE_NAME}');
+define('G5_HTTPS_DOMAIN', 'https://43.201.33.141/{SITE_NAME}');
+
+// 개발 서버 설정 예제:
+// IGCert:  define('G5_DOMAIN', $_g5_scheme . '://43.201.33.141/igcert');
+// GICert:  define('G5_DOMAIN', $_g5_scheme . '://43.201.33.141/gicert');
+// GPCert:  define('G5_DOMAIN', $_g5_scheme . '://43.201.33.141/gpcert');
+// DNA-Tec: define('G5_DOMAIN', $_g5_scheme . '://43.201.33.141/dnatec');
+// RUS-Test: define('G5_DOMAIN', $_g5_scheme . '://43.201.33.141/rustest');
+?>
