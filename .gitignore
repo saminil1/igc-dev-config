@@ -5,9 +5,10 @@
 *.pem
 *.key
 
-# Backup files
-*.sql
+# Backup files (but allow scripts/*.sql)
 backups/
+*.sql
+!scripts/*.sql
 
 # Logs
 logs/
